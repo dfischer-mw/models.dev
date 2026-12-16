@@ -1,0 +1,30 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-live-1 (data types, token limits, capabilities)
+# - https://ai.google.dev/gemini-api/docs/live-api/live-interactions (Live Interactions: 16 kHz PCM audio, 1 FPS JPEG video, text turns)
+# - https://ai.google.dev/gemini-api/docs/live-api/capabilities ("Sending video": frames as JPEG or PNG images, max 1 FPS)
+# - https://ai.google.dev/gemini-api/docs/changelog (GA 2026-12-16)
+# `video` stays generic: the Live API takes video as a stream of image frames, with no container format.
+# temperature, top_p and top_k follow gemini-4-live, which it upgrades; Google's gemini-live-1 pages don't list them.
+schema = 2
+v2_only = true
+type = "realtime"
+name = "Gemini Live 1"
+description = "Production real-time voice and video model on the Live Interactions API and the Live API, with configurable background reasoning"
+family = "gemini-live"
+open_weights = false
+release_date = "2026-12-16"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png", "video", "audio/pcm"]
+output = ["text", "audio/pcm"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = true
+top_p = true
+top_k = true
+
+[limit]
+context = 131_072
+output = 65_536

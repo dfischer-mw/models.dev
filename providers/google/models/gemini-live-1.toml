@@ -1,0 +1,50 @@
+# Sources:
+# - https://ai.google.dev/gemini-api/docs/models/gemini-live-1 (pricing, capabilities, "Live API: Live Interactions & Bidi")
+# - https://ai.google.dev/gemini-api/docs/live-api/live-interactions (`generation_config.thinking_level`: minimal (default), low, medium, high)
+# Context caching: implicit only (95% discount), explicit caching not supported.
+# Grounding with Google Search: $14 per 1,000 search queries after 5,000 free per month (each query the model runs is billed).
+# APIs: BidiGenerateContent stays first, as on gemini-3.8-live, so clients that start Gemini Live sessions over it keep
+# working; the Live Interactions API (WebRTC `/v1beta/interactions/{id}:webrtc`, WebSocket `/v1beta/interactions/live`)
+# also serves it. Live Interactions sessions require `"store": false`.
+# Mid-session `interaction.update` (system_instruction, tools) is a session event, not a message in the history, so no
+# mid-conversation flags are set.
+schema = 2
+v2_only = true
+base_model = "google/gemini-live-1"
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true, default = { type = "effort", value = "minimal" }, effort = ["minimal", "low", "medium", "high"] }
+structured_output = false
+cache = { implicit = true }
+
+[api.bidi-generate-content]
+sdk = { opencodeai = "none" }
+
+[api.live-interactions]
+sdk = { opencodeai = "none" }
+
+[cost.text.input]
+price = 0.75
+cache = { read = 0.0375 }
+
+[cost.text.output]
+price = 4.5
+
+[cost.audio.input]
+price = 3
+cache = { read = 0.15 }
+
+[cost.audio.output]
+price = 12
+
+[cost.image.input]
+price = 1
+cache = { read = 0.05 }
+
+[cost.video.input]
+price = 1
+cache = { read = 0.05 }
+
+[cost.web_search]
+price = 14
